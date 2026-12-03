@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Minimal - Diseño y Desarrollo Web</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Barra de Navegación -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logotipo / Marca -->
+                <a href="#" class="flex items-center space-x-2 text-slate-900 font-semibold text-lg tracking-tight">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">M</span>
+                    <span>Minimal</span>
+                </a>
+
+                <!-- Enlaces de Navegación (Escritorio) -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#inicio" class="hover:text-indigo-600 transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-indigo-600 transition-colors">Servicios</a>
+                    <a href="#contacto" class="hover:text-indigo-600 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botón de Acción (Escritorio) -->
+                <div class="hidden md:flex">
+                    <a href="#contacto" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors shadow-sm">
+                        Empezar
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#inicio" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Inicio</a>
+            <a href="#servicios" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Servicios</a>
+            <a href="#contacto" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow">
+        <!-- Sección Principal (Hero) -->
+        <section id="inicio" class="py-20 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100 mb-6">
+                Simplicidad y elegancia digital
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 mb-6 leading-tight">
+                Diseño web limpio enfocado en lo que importa.
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 font-normal leading-relaxed">
+                Creamos experiencias digitales rápidas, accesibles y minimalistas para que tus ideas destaquen sin distracciones innecesarias.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#servicios" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition-all shadow-sm hover:shadow">
+                    Explorar servicios
+                </a>
+                <a href="#contacto" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-slate-700 font-medium border border-slate-200 hover:bg-slate-50 transition-all">
+                    Saber más
+                </a>
+            </div>
+        </section>
+
+        <!-- Sección de Características / Servicios en Tarjetas -->
+        <section id="servicios" class="py-20 bg-white border-t border-slate-200/60 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
+                        Nuestros Servicios
+                    </h2>
+                    <p class="text-slate-600">
+                        Soluciones pensadas con atención al detalle para ofrecer rendimiento y claridad visual.
+                    </p>
+                </div>
+
+                <!-- Cuadrícula de Tarjetas -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Tarjeta 1 -->
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-indigo-200 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-3">Diseño UI/UX</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Interfaces intuitivas y estructuras claras que facilitan la navegación y mejoran la experiencia de cada visitante.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-indigo-200 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-3">Desarrollo Web</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Código limpio, ligero y adaptable a cualquier dispositivo móvil, tableta o computadora de escritorio.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-indigo-200 hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-3">Optimización</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Tiempos de carga instantáneos y mejores prácticas para garantizar un rendimiento óptimo en la web.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Breve de Llamada a la Acción (Contacto) -->
+        <section id="contacto" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
+            <div class="p-8 sm:p-12 rounded-3xl bg-slate-900 text-white shadow-lg">
+                <h2 class="text-2xl sm:text-3xl font-bold mb-4">¿Listo para comenzar tu proyecto?</h2>
+                <p class="text-slate-300 max-w-xl mx-auto mb-8">
+                    Ponte en contacto con nosotros y conversemos sobre cómo dar vida a tu próxima idea digital.
+                </p>
+                <button id="contact-btn" class="px-6 py-3.5 rounded-xl bg-white text-slate-900 font-medium hover:bg-slate-100 transition-colors cursor-pointer">
+                    hola@estudiominimal.com
+                </button>
+                <p id="copy-feedback" class="text-xs text-indigo-300 mt-3 opacity-0 transition-opacity duration-300">
+                    ¡Correo copiado al portapapeles!
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página Básico -->
+    <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+            <p>&copy; 2026 Estudio Minimal. Todos los derechos reservados.</p>
+            <div class="flex space-x-6">
+                <a href="#inicio" class="hover:text-slate-800 transition-colors">Inicio</a>
+                <a href="#servicios" class="hover:text-slate-800 transition-colors">Servicios</a>
+                <a href="#contacto" class="hover:text-slate-800 transition-colors">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica mínima de interactividad -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Alternar menú móvil
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Cerrar menú al hacer clic en un enlace
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // Copiar correo al hacer clic en el botón de contacto
+            const contactBtn = document.getElementById('contact-btn');
+            const copyFeedback = document.getElementById('copy-feedback');
+
+            if (contactBtn && copyFeedback) {
+                contactBtn.addEventListener('click', () => {
+                    const email = 'hola@estudiominimal.com';
+                    const tempInput = document.createElement('input');
+                    tempInput.value = email;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        copyFeedback.classList.remove('opacity-0');
+                        setTimeout(() => {
+                            copyFeedback.classList.add('opacity-0');
+                        }, 2500);
+                    } catch (err) {
+                        console.error('No se pudo copiar el texto', err);
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
